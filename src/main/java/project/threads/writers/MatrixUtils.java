@@ -1,4 +1,4 @@
-package proyecto.threads.writers;
+package project.threads.writers;
 
 public class MatrixUtils {
 

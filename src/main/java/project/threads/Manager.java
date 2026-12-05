@@ -1,12 +1,12 @@
-package proyecto.threads;
+package project.threads;
 
-import proyecto.data_queue.InputQueue;
-import proyecto.data_queue.out.AgeQueue;
-import proyecto.data_queue.out.MonthQueue;
-import proyecto.data_queue.out.YearQueue;
-import proyecto.threads.writers.WriteAge;
-import proyecto.threads.writers.WriteMonth;
-import proyecto.threads.writers.WriterYear;
+import project.data_queue.InputQueue;
+import project.data_queue.out.AgeQueue;
+import project.data_queue.out.MonthQueue;
+import project.data_queue.out.YearQueue;
+import project.threads.writers.WriteAge;
+import project.threads.writers.WriteMonth;
+import project.threads.writers.WriterYear;
 
 import java.io.IOException;
 import java.nio.file.Files;

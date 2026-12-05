@@ -1,9 +1,9 @@
-package proyecto.threads.writers;
+package project.threads.writers;
 
-import proyecto.data_queue.out.YearQueue;
-import proyecto.model.BirthRecord;
-import proyecto.model.YearResult;
-import proyecto.threads.Task;
+import project.data_queue.out.YearQueue;
+import project.model.BirthRecord;
+import project.model.YearResult;
+import project.threads.Task;
 
 import java.io.BufferedWriter;
 import java.io.IOException;

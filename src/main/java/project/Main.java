@@ -1,6 +1,6 @@
-package proyecto;
+package project;
 
-import proyecto.threads.Manager;
+import project.threads.Manager;
 
 import java.io.IOException;
 import java.nio.file.Path;

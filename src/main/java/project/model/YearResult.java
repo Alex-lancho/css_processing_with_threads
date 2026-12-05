@@ -1,6 +1,6 @@
-package proyecto.model;
+package project.model;
 
-public record MonthResult(
+public record YearResult(
         String consumerName,
         long[][] data
 ) {

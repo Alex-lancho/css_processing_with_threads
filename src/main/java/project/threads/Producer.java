@@ -1,7 +1,7 @@
-package proyecto.threads;
+package project.threads;
 
-import proyecto.data_queue.InputQueue;
-import proyecto.model.Batch;
+import project.data_queue.InputQueue;
+import project.model.Batch;
 
 import java.io.BufferedReader;
 import java.io.IOException;

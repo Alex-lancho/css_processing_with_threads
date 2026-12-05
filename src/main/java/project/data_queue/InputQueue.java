@@ -1,6 +1,6 @@
-package proyecto.data_queue;
+package project.data_queue;
 
-import proyecto.model.Batch;
+import project.model.Batch;
 
 public class InputQueue extends Queue<Batch>{
 

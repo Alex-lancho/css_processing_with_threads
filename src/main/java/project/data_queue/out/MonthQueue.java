@@ -1,7 +1,7 @@
-package proyecto.data_queue.out;
+package project.data_queue.out;
 
-import proyecto.data_queue.Queue;
-import proyecto.model.MonthResult;
+import project.data_queue.Queue;
+import project.model.MonthResult;
 
 public class MonthQueue extends Queue<MonthResult> {
 

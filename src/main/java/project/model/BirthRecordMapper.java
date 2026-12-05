@@ -1,4 +1,4 @@
-package proyecto.model;
+package project.model;
 
 import java.util.List;
 

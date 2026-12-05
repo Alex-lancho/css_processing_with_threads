@@ -1,4 +1,4 @@
-package proyecto.model;
+package project.model;
 
 public record Result(
     String consumerName,

@@ -1,4 +1,4 @@
-package proyecto.threads;
+package project.threads;
 
 public abstract class Task implements Runnable {
     private final String name;
