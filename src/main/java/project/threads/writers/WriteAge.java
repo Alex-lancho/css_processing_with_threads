@@ -1,8 +1,8 @@
 package project.threads.writers;
 
 import project.data_queue.out.AgeQueue;
-import project.model.AgeResult;
 import project.model.BirthRecord;
+import project.model.ProcessResult;
 import project.threads.Task;
 
 import java.io.BufferedWriter;
@@ -13,19 +13,11 @@ import java.nio.file.Path;
 public class WriteAge extends Task {
 
     private final AgeQueue ageQueue;
-
     private final int consumerCount;
-
     private final Path outputFile;
+    private final long[][] totals = new long[BirthRecord.YEAR_COUNT][100];
 
-    private final long[][] totals =
-            new long[BirthRecord.YEAR_COUNT][100];
-
-    public WriteAge(
-            AgeQueue ageQueue,
-            int consumerCount,
-            Path outputFile
-    ) {
+    public WriteAge(AgeQueue ageQueue, int consumerCount, Path outputFile) {
 
         super("WriteAge");
 
@@ -35,19 +27,15 @@ public class WriteAge extends Task {
     }
 
     @Override
-    protected void execute()
-            throws IOException, InterruptedException {
+    protected void execute() throws IOException, InterruptedException {
 
         for (int i = 0; i < consumerCount; i++) {
 
-            AgeResult result = ageQueue.take();
+            ProcessResult result = ageQueue.take();
 
             MatrixUtils.merge(totals, result.data());
 
-            System.out.println(
-                    "[WriteAge] Recibido de "
-                            + result.consumerName()
-            );
+            System.out.println("[WriteAge] Recibido de "+ result.consumerName());
         }
 
         writeCsv();
@@ -55,20 +43,16 @@ public class WriteAge extends Task {
 
     private void writeCsv() throws IOException {
 
-        try (BufferedWriter writer =
-                     Files.newBufferedWriter(outputFile)) {
+        try (BufferedWriter writer = Files.newBufferedWriter(outputFile)) {
 
             writer.write("anio,edad_madre,total");
-
             writer.newLine();
 
             for (int i = 0; i < totals.length; i++) {
 
                 int year = BirthRecord.START_YEAR + i;
 
-                for (int age = 0;
-                     age < totals[i].length;
-                     age++) {
+                for (int age = 0; age < totals[i].length; age++) {
 
                     long total = totals[i][age];
 
@@ -77,17 +61,9 @@ public class WriteAge extends Task {
                         continue;
                     }
 
-                    String ageValue =
-                            age == 99
-                                    ? "NO_ESPECIFICADA"
-                                    : String.valueOf(age);
+                    String ageValue = age == 99 ? "NO_ESPECIFICADA": String.valueOf(age);
 
-                    writer.write(
-                            year + ","
-                                    + ageValue + ","
-                                    + total
-                    );
-
+                    writer.write(year + ","+ ageValue + ","+ total);
                     writer.newLine();
                 }
             }

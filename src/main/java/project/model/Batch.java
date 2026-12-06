@@ -6,7 +6,7 @@ import java.util.List;
 public class Batch{
 
     public static List<String> header;
-    private static final int BATCH_SIZE = 10;
+    private static final int BATCH_SIZE = 1000;
 
     private final List<List<String>> rows = new ArrayList<>(BATCH_SIZE);
     private final boolean end;

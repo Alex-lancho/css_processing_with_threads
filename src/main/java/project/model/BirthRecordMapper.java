@@ -4,6 +4,7 @@ import java.util.List;
 
 public final class BirthRecordMapper {
 
+    // indices del arreglo de una fila
     private static final int SEX_INDEX = 16;
     private static final int MOTHER_AGE_INDEX = 18;
     private static final int MONTH_INDEX = 22;
@@ -22,10 +23,7 @@ public final class BirthRecordMapper {
         );
     }
 
-    private static int parseInt(
-            List<String> row,
-            int index
-    ) {
+    private static int parseInt(List<String> row, int index) {
 
         if (index >= row.size()) {
             return BirthRecord.UNKNOWN;
@@ -37,12 +35,9 @@ public final class BirthRecordMapper {
             return BirthRecord.UNKNOWN;
         }
 
-        try {
-
+        try { // convierte a entero para su evalucion
             return Integer.parseInt(value);
-
         } catch (NumberFormatException e) {
-
             return BirthRecord.UNKNOWN;
         }
     }

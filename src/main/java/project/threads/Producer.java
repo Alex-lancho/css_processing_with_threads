@@ -40,7 +40,7 @@ public class Producer extends Task{
             Batch batch = new Batch();
             String row;
 
-            while (batchCounter<1_000_000 && (row = reader.readLine()) != null){
+            while ((row = reader.readLine()) != null){//batchCounter<1_000_000 &&
 
                 if (Thread.currentThread().isInterrupted()) {
                     throw new InterruptedException();

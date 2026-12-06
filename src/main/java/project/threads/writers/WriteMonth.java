@@ -2,7 +2,7 @@ package project.threads.writers;
 
 import project.data_queue.out.MonthQueue;
 import project.model.BirthRecord;
-import project.model.MonthResult;
+import project.model.ProcessResult;
 import project.threads.Task;
 
 import java.io.BufferedWriter;
@@ -13,13 +13,9 @@ import java.nio.file.Path;
 public class WriteMonth extends Task {
 
     private final MonthQueue monthQueue;
-
     private final int consumerCount;
-
     private final Path outputFile;
-
-    private final long[][] totals =
-            new long[BirthRecord.YEAR_COUNT][13];
+    private final long[][] totals = new long[BirthRecord.YEAR_COUNT][13];
 
     private static final String[] MONTHS = {
             "Enero",
@@ -51,19 +47,15 @@ public class WriteMonth extends Task {
     }
 
     @Override
-    protected void execute()
-            throws IOException, InterruptedException {
+    protected void execute() throws IOException, InterruptedException {
 
         for (int i = 0; i < consumerCount; i++) {
 
-            MonthResult result = monthQueue.take();
+            ProcessResult result = monthQueue.take();
 
             MatrixUtils.merge(totals, result.data());
 
-            System.out.println(
-                    "[WriteMonth] Recibido de "
-                            + result.consumerName()
-            );
+            System.out.println("[WriteMonth] Recibido de "+ result.consumerName());
         }
 
         writeCsv();
@@ -71,38 +63,25 @@ public class WriteMonth extends Task {
 
     private void writeCsv() throws IOException {
 
-        try (BufferedWriter writer =
-                     Files.newBufferedWriter(outputFile)) {
+        try (BufferedWriter writer = Files.newBufferedWriter(outputFile)) {
 
             writer.write("anio,mes,mes_nombre,total");
-
             writer.newLine();
 
             for (int i = 0; i < totals.length; i++) {
 
                 int year = BirthRecord.START_YEAR + i;
 
-                for (int month = 0;
-                     month < totals[i].length;
-                     month++) {
+                for (int month = 0; month < totals[i].length; month++) {
 
-                    int monthNumber =
-                            month == 12 ? 99 : month + 1;
+                    int monthNumber = month == 12 ? 99 : month + 1;
 
-                    writer.write(
-                            year + ","
-                                    + monthNumber + ","
-                                    + MONTHS[month] + ","
-                                    + totals[i][month]
-                    );
-
+                    writer.write(year + ","+ monthNumber + ","+ MONTHS[month] + ","+ totals[i][month]);
                     writer.newLine();
                 }
             }
         }
 
-        System.out.println(
-                "[WriteMonth] Archivo generado: " + outputFile
-        );
+        System.out.println("[WriteMonth] Archivo generado: " + outputFile);
     }
 }

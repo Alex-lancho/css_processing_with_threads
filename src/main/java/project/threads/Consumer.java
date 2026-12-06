@@ -42,23 +42,25 @@ public class Consumer extends Task{
     @Override
     protected void execute() throws InterruptedException {
 
-        while (true) {
+        while (true) { // procesamiento de datos
 
-            Batch batch = inputQueue.take();
+            Batch batch = inputQueue.take(); // obtiene un lote
 
-            // Finalizó la lectura.
-            if (batch.isEnd()) {
+            if (batch.isEnd()) { // verifica si es final
                 sendResults();
-
                 break;
             }
 
-            processBatch(batch);
+            processBatch(batch); // procesa el dato
 
             processedBatches++;
         }
 
-        System.out.println("[" + getName() + "]"+ " Lotes: " + processedBatches+ " | Registros: " + processedRecords+ " | Excluidos: " + excludedRecords);
+        System.out.println(
+            "[" + getName() + "]"+ " Lotes: " + processedBatches+ " " +
+            "| Registros: " + processedRecords+ " " +
+            "| Excluidos: " + excludedRecords
+        );
     }
 
     private void processBatch(Batch batch) throws InterruptedException {
@@ -81,9 +83,11 @@ public class Consumer extends Task{
 
             int yearIndex = birth.yearIndex();
 
-            processYear(birth, yearIndex);
-            processAge(birth, yearIndex);
-            processMonth(birth, yearIndex);
+            processYear(birth, yearIndex); // procesa Año
+
+            processAge(birth, yearIndex); // procesa edad
+
+            processMonth(birth, yearIndex); // procesa Mes
         }
     }
 
@@ -96,18 +100,17 @@ public class Consumer extends Task{
             default -> 2; // No especificado
         };
 
-        birthsByYear[yearIndex][sexIndex]++;
+        birthsByYear[yearIndex][sexIndex]++; // ingrementa el valor de [año][sexo]
     }
 
     // Procesamiento 2: nacimiento por edad materna.
     private void processAge(BirthRecord birth, int yearIndex) {
 
-        int age = birth.motherAge();
+        int motherAge = birth.motherAge();
 
-        // Rango provisional para la primera prueba.
-        int ageIndex = (age >= 10 && age <= 59) ? age : 99;
+        int ageIndex = (motherAge >= 10 && motherAge <= 98) ? motherAge : 99;
 
-        birthsByAge[yearIndex][ageIndex]++;
+        birthsByAge[yearIndex][ageIndex]++; // [año][edadMadre]
     }
 
     // Procesamiento 3: nacimiento por mes y año.
@@ -122,8 +125,8 @@ public class Consumer extends Task{
     // Transferir los resultados acumulados.
     private void sendResults() throws InterruptedException {
 
-        yearQueue.put(new YearResult(getName(),birthsByYear));
-        ageQueue.put(new AgeResult(getName(),birthsByAge));
-        monthQueue.put(new MonthResult(getName(),birthsByMonth));
+        yearQueue.put(new ProcessResult(this.getName(), birthsByYear));
+        ageQueue.put(new ProcessResult(this.getName(),birthsByAge));
+        monthQueue.put(new ProcessResult(this.getName(),birthsByMonth));
     }
 }

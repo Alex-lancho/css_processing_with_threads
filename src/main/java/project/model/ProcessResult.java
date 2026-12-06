@@ -1,6 +1,6 @@
 package project.model;
 
-public record AgeResult(
+public record ProcessResult(
         String consumerName,
         long[][] data
 ) {
